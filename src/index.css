@@ -1,0 +1,162 @@
+/* Современный сброс и переменные */
+:root {
+  /* Светлая тема (Light Mode) */
+  --text: #334155;           /* Насыщенный серый */
+  --text-h: #0f172a;         /* Глубокий темный для заголовков */
+  --bg: #ffffff;
+  --border: #e2e8f0;         /* Тонкие светлые границы */
+  --code-bg: #f1f5f9;
+  --accent: #6366f1;         /* Indigo (фиолетово-синий) */
+  --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  --accent-bg: rgba(99, 102, 241, 0.1);
+  --accent-border: rgba(99, 102, 241, 0.3);
+  --social-bg: #f8fafc;
+  --shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 
+    0 4px 6px -4px rgba(0, 0, 0, 0.05);
+
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --heading: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Базовые настройки шрифта */
+  font: 18px/1.6 var(--sans);
+  letter-spacing: -0.01em;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Плавный переход при смене темы */
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+/* Темная тема (Dark Mode) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #94a3b8;         /* Стальной серый */
+    --text-h: #f8fafc;       /* Почти белый */
+    --bg: #0b0e14;           /* Глубокий черный/синий */
+    --border: #1e293b;
+    --code-bg: #1e293b;
+    --accent: #818cf8;       /* Яркий Indigo */
+    --accent-bg: rgba(129, 140, 248, 0.15);
+    --accent-border: rgba(129, 140, 248, 0.4);
+    --social-bg: rgba(30, 41, 59, 0.5);
+    --shadow: 
+      0 20px 25px -5px rgba(0, 0, 0, 0.5), 
+      0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+/* Общие стили */
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 40px;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background-color: var(--bg);
+}
+
+/* Заголовки */
+h1, h2 {
+  font-family: var(--heading);
+  font-weight: 700;
+  color: var(--text-h);
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 64px;
+  letter-spacing: -0.04em;
+  margin: 64px 0 32px;
+  /* Градиентный текст */
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+h2 {
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+p {
+  margin: 0 0 1.5rem;
+  max-width: 60ch; /* Ограничение длины строки для удобства чтения */
+  margin-inline: auto;
+}
+
+/* Код и элементы интерфейса */
+code, .counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+}
+
+code {
+  font-size: 0.85em;
+  padding: 4px 10px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+
+.counter {
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 12px 24px;
+  margin: 24px auto;
+  background: var(--accent-bg);
+  border: 2px solid var(--accent-border);
+  color: var(--accent);
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.counter:hover {
+  transform: scale(1.05);
+  background: var(--accent-border);
+  color: white;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 1024px) {
+  #root {
+    padding: 0 20px;
+  }
+  h1 {
+    font-size: 42px;
+    margin: 40px 0 20px;
+  }
+  h2 {
+    font-size: 24px;
+  }
+}
